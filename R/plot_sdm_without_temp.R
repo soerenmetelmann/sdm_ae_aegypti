@@ -13,7 +13,8 @@ data_ppa = BIOMOD_FormatingData(resp.var = rep(1, dim(aedes_XY)[1]),
                                 PA.nb.rep = 3,
                                 PA.strategy = "disk",
                                 PA.dist.min = 2,
-                                filter.raster = TRUE)
+                                filter.raster = TRUE,
+                                seed.val = 0)
 
 # Model single models
 models_ind = BIOMOD_Modeling(bm.format = data_ppa,
@@ -102,8 +103,11 @@ plot_current = ggplot() +
                                "Suitable",
                                "Too hot to reproduce",
                                "Too hot to survive")) +
+  scale_x_continuous(expand = c(0, 0)) +
+  scale_y_continuous(expand = c(0, 0)) +
   theme_ukhsa() +
-  labs(title = "Current temperature-independent niche constrained with LT90 thresholds",
+  theme(plot.margin = unit(c(0, 5, 0, 5), "pt")) +
+  labs(title = NULL,
        fill = NULL,
        colour = NULL,
        x = NULL,
@@ -111,13 +115,14 @@ plot_current = ggplot() +
   scale_colour_manual(values = c("gold")) +
   geom_point(data = aedes_XY, 
              aes(x = X_WGS84, y = Y_WGS84, colour = "Presence"),
+             alpha = 0.5,
              size = 0.5, 
              shape = 1) + 
   geom_rect(aes(xmin = -12, xmax = 38, ymin = 34, ymax = 59), #50:25
             colour = "black", fill = NA) + 
-  geom_rect(aes(xmin = -128, xmax = -58, ymin = 12, ymax = 47), #70:35
+  geom_rect(aes(xmin = -125, xmax = -70, ymin = 12, ymax = 47), #70:35#-58
             colour = "black", fill = NA) + 
-  geom_rect(aes(xmin = 62, xmax = 152, ymin = 0, ymax = 45), #90:45
+  geom_rect(aes(xmin = 67, xmax = 132, ymin = -1, ymax = 45), #90:45#152
             colour = "black", fill = NA)
 
 plot_current_eu = ggplot() +
@@ -131,11 +136,14 @@ plot_current_eu = ggplot() +
                                "Too hot to reproduce",
                                "Too hot to survive")) +
   scale_colour_manual(values = c("gold")) +
+  scale_x_continuous(expand = c(0, 0)) +
+  scale_y_continuous(expand = c(0, 0)) +
   geom_point(data = aedes_XY %>%
                filter(X_WGS84 <= 38,
                       X_WGS84 >= -12,
                       Y_WGS84 >= 34), 
              aes(x = X_WGS84, y = Y_WGS84, colour = "Presence"),
+             alpha = 0.5,
              size = 1.5, 
              shape = 1) +
   theme_ukhsa() +
@@ -145,11 +153,12 @@ plot_current_eu = ggplot() +
         axis.line = element_blank(),
         axis.text = element_blank(),
         axis.ticks = element_blank(),
-        panel.border = element_rect(colour = "black", fill = NA))
+        panel.border = element_rect(colour = "black", fill = NA),
+        plot.margin = unit(c(0, 5, 0, 5), "pt"))
 
 
 plot_current_NA = ggplot() +
-  geom_spatraster_contour_filled(data = crop(proj_current_masked, ext(-128, -58, 12, 47)), 
+  geom_spatraster_contour_filled(data = crop(proj_current_masked, ext(-125, -70, 12, 47)), 
                                  breaks = c(-2.5,-1.5,-0.5,0.5,1.5,2.5,3.5)) +
   scale_fill_manual(values = c("blue", "lightblue", "grey", "forestgreen","pink","red"),
                     labels = c("Too cold to survive", 
@@ -159,12 +168,15 @@ plot_current_NA = ggplot() +
                                "Too hot to reproduce",
                                "Too hot to survive")) +
   scale_colour_manual(values = c("gold")) +
+  scale_x_continuous(expand = c(0, 0)) +
+  scale_y_continuous(expand = c(0, 0)) +
   geom_point(data = aedes_XY %>%
-               filter(X_WGS84 <= -58,
-                      X_WGS84 >= -128,
+               filter(X_WGS84 <= -70,
+                      X_WGS84 >= -125,
                       Y_WGS84 >= 12,
                       Y_WGS84 <= 47), 
              aes(x = X_WGS84, y = Y_WGS84, colour = "Presence"),
+             alpha = 0.5,
              size = 1.5, 
              shape = 1) +
   theme_ukhsa() +
@@ -174,11 +186,12 @@ plot_current_NA = ggplot() +
         axis.line = element_blank(),
         axis.text = element_blank(),
         axis.ticks = element_blank(),
-        panel.border = element_rect(colour = "black", fill = NA))
+        panel.border = element_rect(colour = "black", fill = NA),
+        plot.margin = unit(c(0, 5, 0, 5), "pt"))
 
 
 plot_current_asia = ggplot() +
-  geom_spatraster_contour_filled(data = crop(proj_current_masked, ext(62, 152, 0, 45)), 
+  geom_spatraster_contour_filled(data = crop(proj_current_masked, ext(67, 132, -1, 45)), 
                                  breaks = c(-2.5,-1.5,-0.5,0.5,1.5,2.5,3.5)) +
   scale_fill_manual(values = c("blue", "lightblue", "grey", "forestgreen","pink","red"),
                     labels = c("Too cold to survive", 
@@ -188,11 +201,14 @@ plot_current_asia = ggplot() +
                                "Too hot to reproduce",
                                "Too hot to survive")) +
   scale_colour_manual(values = c("gold")) +
+  scale_x_continuous(expand = c(0, 0)) +
+  scale_y_continuous(expand = c(0, 0)) +
   geom_point(data = aedes_XY %>%
-               filter(X_WGS84 >= 62,
-                      X_WGS84 <= 152,
-                      Y_WGS84 >= 0), 
+               filter(X_WGS84 >= 67,
+                      X_WGS84 <= 132,
+                      Y_WGS84 >= -1), 
              aes(x = X_WGS84, y = Y_WGS84, colour = "Presence"),
+             alpha = 0.5,
              size = 1.5, 
              shape = 1) +
   theme_ukhsa() +
@@ -202,15 +218,16 @@ plot_current_asia = ggplot() +
         axis.line = element_blank(),
         axis.text = element_blank(),
         axis.ticks = element_blank(),
-        panel.border = element_rect(colour = "black", fill = NA))
+        panel.border = element_rect(colour = "black", fill = NA),
+        plot.margin = unit(c(0, 5, 0, 5), "pt"))
 
 plot_comb_current = ggdraw() +
-  draw_plot(plot_current, x = 0, y = .4, width = 1, height = .6) +
+  draw_plot(plot_current, x = 0, y = .3, width = 1, height = .7) +
   draw_plot(plot_current_NA, x = 0, y = 0, width = .333, height = .4) +
   draw_plot(plot_current_eu, x = 0.333, y = 0, width = .333, height = .4) +
   draw_plot(plot_current_asia, x = 0.666, y = 0, width = .333, height = .4) +
   draw_plot_label(label = c("A", "B", "C", "D"), size = 15,
-                  x = c(0, 0, 0.333, 0.666), y = c(1, 0.4, 0.4, 0.4))
+                  x = c(0, 0, 0.333, 0.666), y = c(.9, 0.45, 0.45, 0.45))
 
 
 # plot 20502 --------------------------------------------------------------
@@ -239,20 +256,25 @@ plot_future = ggplot() +
                                "Suitable",
                                "Too hot to reproduce",
                                "Too hot to survive")) +
+  scale_x_continuous(expand = c(0, 0)) +
+  scale_y_continuous(expand = c(0, 0)) +
   theme_ukhsa() +
-  labs(title = "2050s temperature-independent niche constrained with LT90 thresholds",
-       fill = NULL) +
-  geom_rect(aes(xmin = -10, xmax = 40, ymin = 35, ymax = 60), #50:25
-          colour = "black", fill = NA) + 
-  geom_rect(aes(xmin = -130, xmax = -60, ymin = 10, ymax = 45), #70:35
+  theme(plot.margin = unit(c(0, 5, 0, 5), "pt")) +
+  labs(title = NULL,
+       fill = NULL)  + 
+  geom_rect(aes(xmin = -12, xmax = 38, ymin = 34, ymax = 59), #50:25
             colour = "black", fill = NA) + 
-  geom_rect(aes(xmin = 65, xmax = 155, ymin = 0, ymax = 45), #90:45
+  geom_rect(aes(xmin = -125, xmax = -70, ymin = 12, ymax = 47), #70:35#-58
+            colour = "black", fill = NA) + 
+  geom_rect(aes(xmin = 67, xmax = 132, ymin = -1, ymax = 45), #90:45#152
             colour = "black", fill = NA)
 
 plot_future_eu = ggplot() +
-  geom_spatraster_contour_filled(data = crop(proj_future_masked, ext(-10, 40, 35, 60)), 
+  geom_spatraster_contour_filled(data = crop(proj_future_masked, ext(-12, 38, 34, 59)), 
                                  breaks = c(-2.5,-1.5,-0.5,0.5,1.5,2.5,3.5)) +
   scale_fill_manual(values = c("blue", "lightblue", "grey", "forestgreen","pink","red")) +
+  scale_x_continuous(expand = c(0, 0)) +
+  scale_y_continuous(expand = c(0, 0)) +
   theme_ukhsa() +
   labs(x = NULL,
        y = NULL) +
@@ -260,12 +282,15 @@ plot_future_eu = ggplot() +
         axis.line = element_blank(),
         axis.text = element_blank(),
         axis.ticks = element_blank(),
-        panel.border = element_rect(colour = "black", fill = NA))
+        panel.border = element_rect(colour = "black", fill = NA),
+        plot.margin = unit(c(0, 5, 0, 5), "pt"))
 
 plot_future_NA = ggplot() +
-  geom_spatraster_contour_filled(data = crop(proj_future_masked, ext(-130, -60, 10, 45)), 
+  geom_spatraster_contour_filled(data = crop(proj_future_masked, ext(-125, -70, 12, 47)), 
                                  breaks = c(-2.5,-1.5,-0.5,0.5,1.5,2.5,3.5)) +
   scale_fill_manual(values = c("blue", "lightblue", "grey", "forestgreen","pink","red")) +
+  scale_x_continuous(expand = c(0, 0)) +
+  scale_y_continuous(expand = c(0, 0)) +
   theme_ukhsa() +
   labs(x = NULL,
        y = NULL) +
@@ -273,12 +298,15 @@ plot_future_NA = ggplot() +
         axis.line = element_blank(),
         axis.text = element_blank(),
         axis.ticks = element_blank(),
-        panel.border = element_rect(colour = "black", fill = NA))
+        panel.border = element_rect(colour = "black", fill = NA),
+        plot.margin = unit(c(0, 5, 0, 5), "pt"))
 
 plot_future_asia = ggplot() +
-  geom_spatraster_contour_filled(data = crop(proj_future_masked, ext(65, 155, 0, 45)), 
+  geom_spatraster_contour_filled(data = crop(proj_future_masked, ext(67, 132, -1, 45)), 
                                  breaks = c(-2.5,-1.5,-0.5,0.5,1.5,2.5,3.5)) +
   scale_fill_manual(values = c("blue", "lightblue", "grey", "forestgreen","pink","red")) +
+  scale_x_continuous(expand = c(0, 0)) +
+  scale_y_continuous(expand = c(0, 0)) +
   theme_ukhsa() +
   labs(x = NULL,
        y = NULL) +
@@ -286,28 +314,35 @@ plot_future_asia = ggplot() +
         axis.line = element_blank(),
         axis.text = element_blank(),
         axis.ticks = element_blank(),
-        panel.border = element_rect(colour = "black", fill = NA))
+        panel.border = element_rect(colour = "black", fill = NA),
+        plot.margin = unit(c(0, 5, 0, 5), "pt"))
 
 
 plot_comb_future = ggdraw() +
-  draw_plot(plot_future, x = 0, y = .4, width = 1, height = .6) +
+  draw_plot(plot_future, x = 0, y = .3, width = 1, height = .7) +
   draw_plot(plot_future_NA, x = 0, y = 0, width = .333, height = .4) +
   draw_plot(plot_future_eu, x = 0.333, y = 0, width = .333, height = .4) +
   draw_plot(plot_future_asia, x = 0.666, y = 0, width = .333, height = .4) +
   draw_plot_label(label = c("A", "B", "C", "D"), size = 15,
-                  x = c(0, 0, 0.333, 0.666), y = c(1, 0.4, 0.4, 0.4))
+                  x = c(0, 0, 0.333, 0.666), y = c(.9, 0.45, 0.45, 0.45))
 
+# "Current temperature-independent niche, constrained with CTL90/FTL90"
 ggsave(filename = "plot_com_current.tiff",
+       path = "output",
        plot = plot_comb_current,
        device = "tiff", 
        width = 180, 
+       height = 120,
        units = "mm",
        dpi = 300)
 
+# "2050s temperature-independent niche constrained with LT90 thresholds"
 ggsave(filename = "plot_com_future.tiff",
+       path = "output",
        plot = plot_comb_future,
        device = "tiff", 
        width = 180, 
+       height = 120,
        units = "mm",
        dpi = 300)
 
@@ -319,8 +354,12 @@ pres_df  = bio_data@coord[!is.na(bio_data@data.species), , drop = FALSE]  # pres
 pseudo_absences = bio_data@coord[is.na(bio_data@data.species), , drop = FALSE]
 cells = cellFromXY(proj_current_masked, pres_df[,c("x", "y")])
 vals  = proj_current_masked[cells]
-counts = table(vals)#, levels = c(-2,-1,0,1,2,3)))
+counts = table(vals)#levels = c(-2,-1,0,1,2,3)
+missing <- setdiff(c("-2","-1","0","1","2","3"), names(counts))
+counts[missing] = 0
 props  = counts / sum(counts)
+
+
 
 tab1 = data.frame(category = c("Too cold to survive", 
                                "Too cold to reproduce",
