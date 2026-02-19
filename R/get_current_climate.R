@@ -83,6 +83,8 @@ hpop = resample(x = hpop,
                 y = elev,
                 method = "average")
 
+hpop = log(hpop + 1)
+
 # ALL PREDICTORS ----------------------------------------------------------
 
 var_predictors = c(min(rhy),
