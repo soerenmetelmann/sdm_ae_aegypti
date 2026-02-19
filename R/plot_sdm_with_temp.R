@@ -9,7 +9,8 @@ data_ppa = BIOMOD_FormatingData(resp.var = rep(1, dim(aedes_XY)[1]),
                                 PA.nb.rep = 3,
                                 PA.strategy = "disk",
                                 PA.dist.min = 2,
-                                filter.raster = TRUE)
+                                filter.raster = TRUE,
+                                seed.val = 0)
 
 #plot(data_ppa)
 

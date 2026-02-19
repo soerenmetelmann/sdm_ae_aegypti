@@ -13,7 +13,8 @@ data_ppa3 = BIOMOD_FormatingData(resp.var = rep(1, dim(aedes_XY)[1]),
                                  PA.nb.rep = 3,
                                  PA.strategy = "disk",
                                  PA.dist.min = 2,
-                                 filter.raster = TRUE)
+                                 filter.raster = TRUE,
+                                 seed.val = 0)
 
 # Model single models
 models_ind3 = BIOMOD_Modeling(bm.format = data_ppa3,

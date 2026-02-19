@@ -16,5 +16,3 @@ library(cowplot)
 # SET UP FOLDERS ----------------------------------------------------------
 
 if(!dir.exists("output")) dir.create("output")
-
-set.seed(0)
