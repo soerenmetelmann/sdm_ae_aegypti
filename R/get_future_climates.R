@@ -3,7 +3,7 @@ for(model in c("NorESM2-MM", "ACCESS-CM2", "MPI-ESM1-2-LR")){
   
   # RH ----------------------------------------------------------------------
   
-  rh = min(terra::rast(paste0("input/proj/hurs_", model, "_2050s_monthly_means_decade.nc")))
+  rh = min(terra::rast(paste0("input/proj/hurs_", model, "_ssp245_2050s_monthly_means_decade.nc")))
   rh = resample(x = rh,
                 y = elev,
                 method = "average")
@@ -11,14 +11,14 @@ for(model in c("NorESM2-MM", "ACCESS-CM2", "MPI-ESM1-2-LR")){
   
   # PRECIPITATION -----------------------------------------------------------
   
-  pr = min(terra::rast(paste0("input/proj/pr_", model, "_2050s_monthly_means_decade.nc")))
+  pr = min(terra::rast(paste0("input/proj/pr_", model, "_ssp245_2050s_monthly_means_decade.nc")))
   pr = resample(x = pr,
                 y = elev,
                 method = "average")
   
   # WIND -------------------------------------------------------------------
   
-  wind = mean(terra::rast(paste0("input/proj/sfcWind_", model, "_2050s_monthly_means_decade.nc")))
+  wind = mean(terra::rast(paste0("input/proj/sfcWind_", model, "_ssp245_2050s_monthly_means_decade.nc")))
   wind = resample(x = wind,
                   y = elev,
                   method = "average")

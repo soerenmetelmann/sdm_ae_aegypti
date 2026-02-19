@@ -61,10 +61,10 @@ plot_prob_mask_lt90 = ggplot() +
 
 for(model in c("NorESM2-MM", "ACCESS-CM2", "MPI-ESM1-2-LR")){
   
-  df_temp_max_fut = max(rast(paste0("input/proj/tasmax_", model, "_2050s_monthly_means_decade.nc"))) %>%
+  df_temp_max_fut = max(rast(paste0("input/proj/tasmax_", model, "_ssp245_2050s_monthly_means_decade.nc"))) %>%
     resample(y = elev,
              method = "average")
-  df_temp_min_fut = min(rast(paste0("input/proj/tasmin_", model, "_2050s_monthly_means_decade.nc"))) %>%
+  df_temp_min_fut = min(rast(paste0("input/proj/tasmin_", model, "_ssp245_2050s_monthly_means_decade.nc"))) %>%
     resample(y = elev,
              method = "average")
   
