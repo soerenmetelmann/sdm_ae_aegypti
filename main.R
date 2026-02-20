@@ -35,4 +35,5 @@ source("R/plot_sdm_without_temp.R")
 # CREATE OUTPUT -----------------------------------------------------------
 
 rmarkdown::render("R/ae_aegypti_word.Rmd",
-                  output_file = "output/amirah_update.docx")
+                  output_dir = "output",
+                  output_file = "SI.docx")

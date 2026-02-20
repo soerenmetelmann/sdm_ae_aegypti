@@ -36,6 +36,13 @@ plot_resp = bm_PlotResponseCurves(models_ind,
                                                     "aedes_allData_allRun_MAXENT",
                                                     "aedes_allData_allRun_RF"))
 
+prAUC = get_evaluations(obj = models_ind) %>% 
+  as_tibble() %>%
+  group_by(algo) %>%
+  summarise(validation = round(mean(validation, na.rm = T), 2)) %>%
+  pivot_longer(cols=c(-algo),names_to="prAUC")%>%
+  pivot_wider(names_from=c(algo))
+
 # bm_PlotEvalBoxplot(models_ind)
 
 models_ens = BIOMOD_EnsembleModeling(bm.mod = models_ind,
@@ -51,19 +58,12 @@ models_ens = BIOMOD_EnsembleModeling(bm.mod = models_ind,
 # optimal cutoff for threshold
 thresh = get_evaluations(models_ens)[["cutoff"]]
 
-# bm_PlotResponseCurves(bm.out = models_ens,
-#                       models.chosen = get_built_models(models_ens),
-#                       fixed.var = 'median')
-
-
 projection_current = BIOMOD_EnsembleForecasting(bm.em = models_ens,
                                                 proj.name = 'current_notemp',
                                                 new.env = var_predictors_no_temp,
                                                 models.chosen = 'all',
                                                 metric.binary = 'all',
                                                 metric.filter = 'all')
-# projection_current
-# plot(projection_current)
 
 projection_2050s = BIOMOD_EnsembleForecasting(bm.em = models_ens,
                                               proj.name = 'future',
@@ -346,6 +346,24 @@ ggsave(filename = "plot_com_future.tiff",
        units = "mm",
        dpi = 300)
 
+ggsave(filename = "mask_current.tiff",
+       path = "output",
+       plot = plot_prob_mask_lt90,
+       device = "tiff", 
+       width = 180, 
+       height = 120,
+       units = "mm",
+       dpi = 300)
+
+ggsave(filename = "mask_future.tiff",
+       path = "output",
+       plot = plot_prob_mask_lt90_fut,
+       device = "tiff", 
+       width = 180, 
+       height = 120,
+       units = "mm",
+       dpi = 300)
+
 
 # Classify occurrence points ----------------------------------------------
 
@@ -384,6 +402,14 @@ pred_vals = terra::extract(get_predictions(projection_current), eval_coords)[,2]
 pred_bin = ifelse(pred_vals >= thresh, 1, 0)
 F1 = F1_Score(y_true = eval_obs, y_pred = pred_bin, positive = "1")
 F1
+
+# alternative
+# vals_pres = terra::extract(proj_current, pres_df)[,2]
+# vals_pa = terra::extract(proj_current, pseudo_absences)[,2]
+# eval_obs = c(rep(1, nrow(pres_df)), rep(0, nrow(pseudo_absences)))
+# eval_pred = c(vals_pres, ifelse(vals_pa == 1, 1, 0))  # map 2 -> 0 for excluded pseudo-absences
+# F1 = F1_Score(y_true = eval_obs, y_pred = eval_pred, positive = "1")
+# F1
 
 # Recompute F1, after classifying some areas as too hot/too cold
 vals_pres = terra::extract(proj_current_masked, pres_df)[,2]
